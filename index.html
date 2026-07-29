@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MARINZ DATABASE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Rajdhani',sans-serif;
+}
+
+body{
+background:#080808;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+background-size:40px 40px;
+opacity:.18;
+}
+
+body::after{
+content:"";
+position:absolute;
+inset:0;
+background:radial-gradient(circle,#0000 35%,#000 100%);
+}
+
+.panel{
+position:relative;
+width:390px;
+background:#111;
+border:1px solid #3b3b3b;
+padding:40px 30px;
+z-index:5;
+box-shadow:0 0 35px rgba(255,0,0,.12);
+}
+
+.corner{
+position:absolute;
+width:22px;
+height:22px;
+border-color:#b11616;
+}
+
+.c1{top:10px;left:10px;border-top:2px solid;border-left:2px solid;}
+.c2{top:10px;right:10px;border-top:2px solid;border-right:2px solid;}
+.c3{bottom:10px;left:10px;border-bottom:2px solid;border-left:2px solid;}
+.c4{bottom:10px;right:10px;border-bottom:2px solid;border-right:2px solid;}
+
+.logo{
+text-align:center;
+margin-bottom:28px;
+}
+
+.logo h1{
+color:#d81d1d;
+font-size:58px;
+letter-spacing:4px;
+font-weight:700;
+text-shadow:0 0 15px rgba(255,0,0,.35);
+}
+.logo p{
+color:#a8a8a8;
+font-size:17px;
+letter-spacing:2px;
+line-height:28px;
+margin-top:8px;
+}
+
+.input{
+width:100%;
+height:68px;
+background:#090909;
+border:2px solid #8b1a1a;
+color:#fff;
+font-size:34px;
+text-align:center;
+letter-spacing:6px;
+outline:none;
+margin-top:20px;
+transition:.25s;
+}
+
+.input:focus{
+border-color:#d81d1d;
+box-shadow:0 0 18px rgba(255,0,0,.25);
+}
+
+.input::placeholder{
+color:#666;
+letter-spacing:1px;
+font-size:22px;
+}
+
+.button{
+margin-top:22px;
+width:100%;
+height:68px;
+border:none;
+cursor:pointer;
+font-size:28px;
+font-weight:700;
+color:#fff;
+background:linear-gradient(#d81d1d,#8d1010);
+transition:.25s;
+}
+
+.button:hover{
+transform:scale(1.02);
+box-shadow:0 0 20px rgba(255,0,0,.35);
+}
+
+.error{
+display:none;
+margin-top:18px;
+text-align:center;
+font-size:22px;
+color:#ff4242;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.88);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:20;
+}
+
+.box{
+width:350px;
+background:#141414;
+border:1px solid #404040;
+padding:28px;
+text-align:center;
+box-shadow:0 0 35px rgba(0,0,0,.9);
+}
+h2{
+color:#d81d1d;
+font-size:36px;
+letter-spacing:2px;
+margin-bottom:18px;
+}
+
+.box p{
+color:#d0d0d0;
+font-size:24px;
+margin-bottom:30px;
+}
+
+.actions{
+display:flex;
+gap:14px;
+justify-content:center;
+}
+
+.actions button{
+width:120px;
+height:52px;
+border:none;
+font-size:22px;
+font-weight:700;
+cursor:pointer;
+transition:.2s;
+}
+
+#noBtn{
+background:#333;
+color:#fff;
+}
+
+#yesBtn{
+background:#c41717;
+color:#fff;
+}
+
+#noBtn:hover{
+background:#555;
+}
+
+#yesBtn:hover{
+background:#ef2020;
+}
+
+.loading{
+display:none;
+position:fixed;
+inset:0;
+background:#080808;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:30;
+}
+
+.loading h1{
+color:#d81d1d;
+font-size:48px;
+letter-spacing:3px;
+}
+
+.loading p{
+margin-top:18px;
+color:#a8a8a8;
+font-size:22px;
+}
+
+.bar{
+width:320px;
+height:7px;
+background:#222;
+margin-top:35px;
+overflow:hidden;
+}
+
+.progress{
+width:0%;
+height:100%;
+background:#d81d1d;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="panel">
+
+<div class="corner c1"></div>
+<div class="corner c2"></div>
+<div class="corner c3"></div>
+<div class="corner c4"></div>
+
+<div class="logo">
+
+<h1>MARINZ</h1>
+
+<p>
+MILITARY DATABASE
+<br>
+PROJECT 269
+</p>
+
+</div>
+
+<input
+class="input"
+id="pass"
+type="password"
+placeholder="ENTER ACCESS CODE">
+
+<button
+class="button"
+onclick="checkPassword()">
+CONFIRM
+</button>
+
+<div
+class="error"
+id="error">
+</div>
+
+</div>
+
+<div
+class="overlay"
+id="overlay">
+
+<div class="box">
+
+<h2>CONFIRMATION</h2>
+
+<p>Are you sure?</p>
+
+<div class="actions">
+
+<button id="noBtn">
+NO
+</button>
+
+<button id="yesBtn">
+YES
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div
+class="loading"
+id="loading">
+
+<h1>ACCESS GRANTED</h1>
+
+<p>LOADING SECURE FILE...</p>
+
+<div class="bar">
+
+<div
+class="progress"
+id="progress"></div>
+
+</div>
+<p style="margin-top:25px;color:#7b7b7b;font-size:18px;">
+AUTHORIZED PERSONNEL ONLY
+</p>
+
+</div>
+
+<script>
+
+const overlay=document.getElementById("overlay");
+const loading=document.getElementById("loading");
+const progress=document.getElementById("progress");
+const error=document.getElementById("error");
+const pass=document.getElementById("pass");
+
+function checkPassword(){
+
+if(pass.value.trim()==""){
+
+error.style.display="block";
+error.innerHTML="ENTER ACCESS CODE";
+return;
+
+}
+
+overlay.style.display="flex";
+
+}
+
+document.getElementById("noBtn").onclick=function(){
+
+overlay.style.display="none";
+
+}
+
+document.getElementById("yesBtn").onclick=function(){
+
+overlay.style.display="none";
+
+if(pass.value==="01269"){
+
+document.querySelector(".panel").style.display="none";
+loading.style.display="flex";
+
+let p=0;
+
+let timer=setInterval(function(){
+
+p++;
+
+progress.style.width=p+"%";
+
+if(p>=100){
+
+clearInterval(timer);
+
+window.location.href="secret.png";
+
+}
+
+},25);
+
+}else{
+
+error.style.display="block";
+error.innerHTML="ACCESS DENIED";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
